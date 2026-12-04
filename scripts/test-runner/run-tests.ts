@@ -1,40 +1,48 @@
 /**
- * `node scripts/test-runner/run-tests.ts all|fast|full|files <path>...`: create's TypeScript tests under `node --test`,
- * failing on every failure node reports. Node 24 prints a suite whose `describe` callback throws as failing, then
- * exits 0 with `# fail 0`; the TAP stream still says `not ok`, so this runner reads it.
+ * `node scripts/test-runner/run-tests.ts all|fast|full|files <path>...|scoped [<path>...] [--no-file-parallelism]`:
+ * create's TypeScript tests under `node --test`, failing on every failure node reports. Node 24 prints a suite whose
+ * `describe` callback throws as failing, then exits 0 with `# fail 0`; the TAP stream still says `not ok`, so this
+ * runner reads it.
  * - `all`: every test of `src` and `scripts` (`npm run test:ts`);
  * - `fast` / `full`: the derive and oracle tests the TypeScript mutation gate runs on a mutant - `fast` without the
  *   two `tsc --strict` suites, `full` with them;
- * - `files`: the paths given.
+ * - `files`: the paths given;
+ * - `scoped`: the gate's scoped step - the tests the changed paths touch, the selection written at
+ *   `DIALECTE_GATE_SELECTION`; without the gate, everything; file words replace the files to run, and
+ *   `--no-file-parallelism` runs them one at a time.
  */
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { dirname, join, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { join } from 'node:path'
 
-const CREATE_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
-/** The suites that type-check with tsc: the slow ones. */
-const TYPE_CHECKING = ['fixtures-type-check.test.ts', 'type-probes.test.ts']
-const GATED_FOLDERS = ['src/derive', 'scripts/derive-oracle']
-
-function filesOf(params: { mode: string; paths: readonly string[] }): string[] {
-	const { mode, paths } = params
-	if (mode === 'files') return [...paths]
-	if (mode === 'all') return ['src/**/*.test.ts', 'scripts/**/*.test.ts']
-	if (mode !== 'fast' && mode !== 'full')
-		throw new Error('usage: run-tests.ts all|fast|full|files <path>...')
-	return GATED_FOLDERS.flatMap((folder) =>
-		readdirSync(join(CREATE_ROOT, folder))
-			.filter((file) => file.endsWith('.test.ts'))
-			.filter((file) => mode === 'full' || !TYPE_CHECKING.includes(file))
-			.map((file) => join(folder, file)),
-	)
-}
+import { GATE_ENV } from './scoped-selection.constants.ts'
+import { filesOf, scopedRunOf } from './test-files.ts'
 
 function main(): number {
-	const [mode = '', ...paths] = process.argv.slice(2)
-	const files = filesOf({ mode, paths })
+	const [mode = '', ...words] = process.argv.slice(2)
+	const environment = process.env
+	const root = process.cwd()
+	if (mode !== 'scoped')
+		return runNodeTest({
+			files: filesOf({ mode, paths: words, environment, root }),
+			nodeOptions: [],
+		})
+	const run = scopedRunOf({ words, environment, root })
+	const selectionPath = environment[GATE_ENV.selection]
+	if (run.selection !== undefined && selectionPath !== undefined)
+		writeFileSync(selectionPath, `${JSON.stringify(run.selection, null, '\t')}\n`)
+	if (run.files.length === 0) {
+		process.stdout.write(
+			`run-tests: nothing selected (${run.selection?.changed ?? 0} paths changed, left to CI)\n`,
+		)
+		return 0
+	}
+	return runNodeTest({ files: run.files, nodeOptions: run.nodeOptions })
+}
+
+function runNodeTest(params: { files: readonly string[]; nodeOptions: readonly string[] }): number {
+	const { files, nodeOptions } = params
 	const scratch = mkdtempSync(join(tmpdir(), 'run-tests-'))
 	const tap = join(scratch, 'report.tap')
 	try {
@@ -43,6 +51,7 @@ function main(): number {
 			'node',
 			[
 				'--test',
+				...nodeOptions,
 				'--test-reporter=spec',
 				'--test-reporter-destination=stdout',
 				'--test-reporter=tap',

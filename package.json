@@ -92,6 +92,12 @@
 					"run": "npm run skills:check"
 				},
 				{
+					"name": "tests-ts",
+					"run": "node scripts/test-runner/run-tests.ts scoped",
+					"counts": "tests",
+					"scoped": true
+				},
+				{
 					"name": "rules",
 					"run": "dialecte rules",
 					"scoped": true
