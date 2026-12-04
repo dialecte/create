@@ -71,6 +71,17 @@
 	"dialecte": {
 		"profile": "contributor",
 		"gate": {
+			"hook": [
+				{
+					"name": "check",
+					"run": "npm run check"
+				},
+				{
+					"name": "rules",
+					"run": "dialecte rules",
+					"scoped": true
+				}
+			],
 			"fast": [
 				{
 					"name": "check",
@@ -81,9 +92,9 @@
 					"run": "npm run skills:check"
 				},
 				{
-					"name": "tests-ts",
-					"run": "npm run test:ts",
-					"counts": "tests"
+					"name": "rules",
+					"run": "dialecte rules",
+					"scoped": true
 				}
 			],
 			"full": [
