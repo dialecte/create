@@ -48,11 +48,12 @@ pass.
 
 Tests first, red before green.
 
-- Every step: the touched cases red, then green, with `npm run test:ts` (TypeScript) or `npm run test:py` (the
-  generator), then `npm run check` and `npx dialecte rules` on the touched files.
-- Every behaviour: `npx dialecte gate --fast`.
-- Every lot: `npx dialecte gate --full` once, before the hand-over (its steps are in `package.json`,
-  `dialecte.gate`), and `npm run proof`; a change under `templates/` also runs `npm run test:cli`.
+- Every step: the touched cases red, then green (`tdd red`, then `tdd green`), then `npm run check` and
+  `npx dialecte rules` on the touched files.
+- Every behaviour: `npx dialecte gate --fast` (its steps are in `package.json`, `dialecte.gate`).
+- CI runs the whole TypeScript suite, pytest, the fuzz range, the corpora tier, the build and the smoke test on every
+  push of a pull request and in the merge queue; a lot lands through `lot land`.
+- Publishing goes through CI only (`publish.yml` on the merge queue's merge), never a hand `npm publish`.
 - A visible change adds a `## [Unreleased]` entry to `CHANGELOG.md` and updates the skill under `skills/`
   (`npm run skills:generate`, then `npm run skills:check`), in the same change.
 

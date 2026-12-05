@@ -1,3 +1,4 @@
+# Written by `dialecte ci sync` from the @dialecte/cli template: change the template, not this file.
 name: _extract-version
 
 on:
@@ -10,7 +11,7 @@ on:
 jobs:
   extract:
     name: Get Current Version
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       version: ${{ steps.extract-version.outputs.version }}
     steps:

@@ -1,7 +1,6 @@
+# Written by `dialecte ci sync` from the @dialecte/cli template: change the template, not this file.
 name: _install
-
 on:
-  workflow_dispatch:
   workflow_call:
     outputs:
       cache-key:
@@ -10,7 +9,7 @@ on:
 
 jobs:
   cache-and-install:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     outputs:
       cache-key: ${{ steps.cache-node-modules.outputs.cache-hit }}
@@ -22,7 +21,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: 'latest'
+          node-version-file: '.nvmrc'
           cache: 'npm'
 
       - name: Setup node_modules Cache
