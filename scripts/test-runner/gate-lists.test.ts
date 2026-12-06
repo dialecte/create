@@ -4,13 +4,6 @@ import { describe, it } from 'node:test'
 
 type Step = { name?: string; run?: string; scoped?: boolean }
 
-const FAST_ALLOWED_RUNS = [
-	'npm run check',
-	'npm run skills:check',
-	'node scripts/test-runner/run-tests.ts scoped',
-	'dialecte rules',
-]
-
 function readPackage(): { dialecte?: { gate?: { hook?: Step[]; fast?: Step[] } } } {
 	return JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf-8'))
 }
@@ -31,11 +24,15 @@ describe('gate lists', () => {
 	})
 
 	it('the fast gate list -> runs only check, skills, the scoped TS tests and rules', () => {
-		const gate = readPackage().dialecte?.gate
-		assert.ok(Array.isArray(gate?.fast), 'dialecte.gate.fast is declared as an array')
-		for (const step of gate.fast) {
-			assert.ok(FAST_ALLOWED_RUNS.includes(String(step.run)), `unexpected fast run: ${step.run}`)
-		}
+		const fast = readPackage().dialecte?.gate?.fast
+		assert.ok(Array.isArray(fast), 'dialecte.gate.fast is declared as an array')
+		const steps = fast.map((step) => `${step.run} scoped=${step.scoped === true}`).sort()
+		assert.deepEqual(steps, [
+			'dialecte rules scoped=true',
+			'node scripts/test-runner/run-tests.ts scoped scoped=true',
+			'npm run check scoped=false',
+			'npm run skills:check scoped=false',
+		])
 	})
 
 	it('the pre-commit hook -> runs only the hook test command', () => {

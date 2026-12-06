@@ -51,6 +51,8 @@ Tests first, red before green.
 - Every step: the touched cases red, then green (`tdd red`, then `tdd green`), then `npm run check` and
   `npx dialecte rules` on the touched files.
 - Every behaviour: `npx dialecte gate --fast` (its steps are in `package.json`, `dialecte.gate`).
+- A change under `python/generate` or `src/derive` also runs `npm run derive:check` locally before `lot land` (CI has no
+  sibling checkouts).
 - CI runs the whole TypeScript suite, pytest, the fuzz range, the corpora tier, the build and the smoke test on every
   push of a pull request and in the merge queue; a lot lands through `lot land`.
 - Publishing goes through CI only (`publish.yml` on the merge queue's merge), never a hand `npm publish`.
