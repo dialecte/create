@@ -49,7 +49,7 @@
 		"fuzz": "cd python && $(test -x .venv/bin/python && echo .venv/bin/python || echo python3) -m proof.fuzz",
 		"prepack": "find python -name __pycache__ -type d -prune -exec rm -rf {} + 2>/dev/null || true",
 		"prepare": "husky",
-		"prepublishOnly": "npm run vendor && npm run build"
+		"prepublishOnly": "npm run vendor && test -f dist/cli/index.js"
 	},
 	"dependencies": {
 		"oxfmt": "^0.75.0",
@@ -71,6 +71,17 @@
 	"dialecte": {
 		"profile": "contributor",
 		"gate": {
+			"hook": [
+				{
+					"name": "check",
+					"run": "npm run check"
+				},
+				{
+					"name": "rules",
+					"run": "dialecte rules",
+					"scoped": true
+				}
+			],
 			"fast": [
 				{
 					"name": "check",
@@ -82,8 +93,14 @@
 				},
 				{
 					"name": "tests-ts",
-					"run": "npm run test:ts",
-					"counts": "tests"
+					"run": "node scripts/test-runner/run-tests.ts scoped",
+					"counts": "tests",
+					"scoped": true
+				},
+				{
+					"name": "rules",
+					"run": "dialecte rules",
+					"scoped": true
 				}
 			],
 			"full": [
