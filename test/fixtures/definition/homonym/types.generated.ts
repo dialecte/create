@@ -9,11 +9,11 @@ export type AttributesAddress = {}
 export type AttributesEmpty = {}
 
 export type AttributesP = {
-	type: 'IP' | 'MAC' | 'Plug' | (string & {})
+	type: 'IP' | 'MAC' | 'Plug'
 }
 
 export type AttributesPInAddress = {
-	type: 'IP' | 'MAC' | (string & {})
+	type: 'IP' | 'MAC'
 }
 
 export type AttributesPInPhysConn = {

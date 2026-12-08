@@ -256,3 +256,74 @@ describe('exampleFacts - its input', () => {
 		)
 	})
 })
+
+describe('exampleFacts - a required closed attribute', () => {
+	const colours: DataTypeData = { builtin: 'token', facets: { enumeration: ['red', 'green'] } }
+
+	/** The value the scaffold's example gives attribute `a`, which the child requires, written as `details` says. */
+	function valueGiven(params: {
+		child: Partial<ElementData>
+		held?: Record<string, readonly string[]>
+	}): string | undefined {
+		const { child, held = {} } = params
+		const facts = exampleFacts({
+			definition: {
+				Root: element({
+					children: {
+						sequence: ['Child'],
+						details: Object.keys(held).length > 0 ? { Child: { declarations: held } } : {},
+					},
+					contentModel: { kind: 'element', name: 'Child' },
+				}),
+				Child: element({ parents: ['Root'], ...child }),
+			},
+			root: 'Root',
+		})
+		return facts.child?.requiredAttributes.find(({ name }) => name === 'a')?.value
+	}
+
+	it('a required closed attribute on a tag -> a value of its set', () => {
+		const value = valueGiven({
+			child: {
+				attributes: { sequence: ['a'], details: { a: { required: true, type: colours } } },
+			},
+		})
+		assert.ok(['red', 'green'].includes(value ?? ''), `got ${value}`)
+	})
+
+	it('a required attribute closed by a union of closed members -> a value of the union', () => {
+		const value = valueGiven({
+			child: {
+				attributes: {
+					sequence: ['a'],
+					details: {
+						a: {
+							required: true,
+							type: {
+								union: [colours, { builtin: 'token', facets: { enumeration: ['blue'] } }],
+							},
+						},
+					},
+				},
+			},
+		})
+		assert.ok(['red', 'green', 'blue'].includes(value ?? ''), `got ${value}`)
+	})
+
+	it('a required closed attribute on a tag declared several ways -> a value of the set of the declaration the root holds', () => {
+		const value = valueGiven({
+			child: {
+				attributes: { sequence: ['a'], details: { a: { required: true } } },
+				declarations: {
+					'1': {
+						namespace: target,
+						attributes: { sequence: ['a'], details: { a: { required: true, type: colours } } },
+						children: nothing,
+					},
+				},
+			},
+			held: { 'urn:t': ['1'] },
+		})
+		assert.ok(['red', 'green'].includes(value ?? ''), `got ${value}`)
+	})
+})

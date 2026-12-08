@@ -1,6 +1,6 @@
 import { elementChildren, findDeclaredEdges, shapeDeclaredUnder } from './declared-edges.ts'
 import { deriveTypeNames, edgeTypeName, tsKey, tsString } from './ts-syntax.ts'
-import { enumerated } from './typed-attributes.ts'
+import { closedValues, enumerated } from './typed-attributes.ts'
 import { XSI_TYPE, attributeShape, shapeKeys, xsiTypeLiterals } from './xsi-type-shapes.ts'
 
 import type {
@@ -227,13 +227,25 @@ function attributeLines(params: {
 	})
 }
 
-/** An enumeration becomes a union of its values (open to others), a fixed value its literal, the rest `string`. */
+/**
+ * An attribute's value type, the first that applies: values its declarations leave open (a wildcard admitting it,
+ * a declaration not closing it) as hints open to others (`string` without values); a fixed value, its literal; values
+ * closed - its declarations' or its datatype's - a union of their literals, no other value; an enumeration that stays
+ * open, a union of its values as hints open to others; the rest `string`.
+ */
 function valueType(params: { attribute: AttributeData }): string {
 	const { attribute } = params
-	const enumeration = enumerated(attribute.type)
-	if (enumeration.length > 0) {
-		return `${enumeration.map(tsString).join(' | ')} | (string & {})`
-	}
+	const declared = attribute.declaredValues
+	if (declared !== undefined && !declared.closed) return openValues({ values: declared.values })
 	if (attribute.fixed !== undefined && attribute.fixed !== '') return tsString(attribute.fixed)
-	return 'string'
+	const closed = declared?.values ?? closedValues(attribute.type) ?? []
+	if (closed.length > 0) return closed.map(tsString).join(' | ')
+	return openValues({ values: enumerated(attribute.type) })
+}
+
+/** Values as hints: a union of their literals open to any other string; `string` alone without values. */
+function openValues(params: { values: readonly string[] }): string {
+	const { values } = params
+	if (values.length === 0) return 'string'
+	return `${values.map(tsString).join(' | ')} | (string & {})`
 }

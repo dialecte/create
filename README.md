@@ -11,7 +11,7 @@ the constants and types are derived from it in TypeScript. An element that may t
 attribute types on `xsi:type`: its own attributes (none for an abstract type), and one `AttributesType_<type>` per
 type it may take, each written with the value core stores (`local`, or `prefix:local` outside the default
 namespace). The union is exclusive: every member lists every attribute of the union, those it lacks as optional
-`undefined`, so `keyof` reaches every attribute and naming a type rules out another type's. A scaffolded package checks that its `namespaces` config gives each namespace the definition's prefix.
+`undefined`, so `keyof` reaches every attribute and naming a type rules out another type's. An attribute's type is closed (exactly its values: a value outside fails to compile) when the schema closes the value set - an enumeration on a text type, a union of such, a fixed value - and open, its values as hints, otherwise (a list, an enumeration on a non-text type, a union with an open member, an attribute a wildcard admits). A closed type is the schema's canonical spelling: a value a valid document writes differently (a padded token, `1` for a fixed `true`) is read as written; reading is unchanged and validation reports a value outside the set. A scaffolded package checks that its `namespaces` config gives each namespace the definition's prefix.
 
 ## Quick start
 
@@ -139,8 +139,9 @@ as the inverse of children, closures by fixed point, attribute keys per element 
 attributes), and per element a type probe checks that each member of the generated attribute type accepts the
 required attributes alone and refuses one missing or an unknown key - and, where it may take another type, that a type
 it may not take is refused, an attribute of another type too, and an abstract type without one - under the strictest
-options. It runs on the committed fixtures (`test:ts`, with `tsc`: what a consumer builds with), on the sibling
-dialectes (`derive:check`), on every generated schema (`npm run fuzz`) and on every corpus schema (`npm run
+options. The probes also check value sets: every value of a closed set is accepted, a value outside it refused, and an
+open type accepts any string. It runs on the committed fixtures (`test:ts`, with `tsc`: what a consumer builds with), on the sibling
+dialectes (`derive:check`, which runs the probes on each dialecte's committed files), on every generated schema (`npm run fuzz`) and on every corpus schema (`npm run
 test:corpora`), those two with `tsgo` - TypeScript's native compiler, the same verdicts several times faster
 (`node scripts/derive-oracle/type-check.ts --tsc <folder>` judges with `tsc`). `npm run mutants:ts [-- <file> ...]` is the TypeScript twin of the mutation
 gate (StrykerJS over `node --test`), its record in `scripts/mutants-ts/records/`.

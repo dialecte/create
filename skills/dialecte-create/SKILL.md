@@ -50,6 +50,7 @@ npx @dialecte/create generate --entry path/to/entry.xsd --out-dir <pkg>/src/<ver
 - After regenerating: run the package's full Definition of Done; expect type-bench movement against the
   change's base and explain it (a `- Type cost: <why>` line in the changelog fragment when a scenario grows past
   5 %); review the generated diff (`create`'s `definition:diff` script helps).
+- Regenerating may turn hint unions into closed ones: a value outside the set then fails to compile. Fix the value, or handle a value read from a file through validation, not the attribute type.
 - If a generated file looks wrong, fix the generator (or the schema input), never the output.
 
 ## Changing create itself
