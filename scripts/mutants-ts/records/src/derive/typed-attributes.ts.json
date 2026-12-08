@@ -1,1 +1,32 @@
-{}
+{
+	"9a7d6d483eb36ec2": {
+		"line": 46,
+		"mutation": "ConditionalExpression: datatype.builtin !== undefined -> true",
+		"equivalent": "STRING_DERIVED_BUILTINS.has(undefined) is false: the guard only narrows the type for the checker; the enumeration closes only over a string-derived builtin either way."
+	},
+	"728ddc8e9a656bc4": {
+		"line": 48,
+		"mutation": "ConditionalExpression: enumeration.length > 0 -> true",
+		"equivalent": "The definition writes facets.enumeration only from at least one xs:enumeration (the generator's facet reading): an empty enumeration cannot be written in a schema, so the test is always true."
+	},
+	"40d5363ede130dc2": {
+		"line": 48,
+		"mutation": "EqualityOperator: enumeration.length > 0 -> enumeration.length >= 0",
+		"equivalent": "Same as the line above: an enumeration in a definition is never empty, so > 0 and >= 0 agree."
+	},
+	"195479a5782618d0": {
+		"line": 52,
+		"mutation": "ConditionalExpression: members.length === 0 -> false",
+		"equivalent": "A union holds at least one member (memberTypes or nested simple types); the definition never writes an empty union array."
+	},
+	"bc918f811337e786": {
+		"line": 55,
+		"mutation": "ArrayDeclaration: [] -> [\"Stryker was here\"]",
+		"equivalent": "The line above returns when any member is undefined: every value here is defined, the fallback is never read (it only narrows the type)."
+	},
+	"bc918f811337e786-1": {
+		"line": 171,
+		"mutation": "ArrayDeclaration: [] -> [\"Stryker was here\"]",
+		"equivalent": "A wildcard without notNamespace (##any, or a namespace list) excludes only the URI 'Stryker was here', which no attribute's namespace (a schema namespace URI or '') is: it admits the same attributes."
+	}
+}

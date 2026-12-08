@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	A schema written for the generator's tests: one element per kind of attribute datatype (an enumeration on
+	each string-derived builtin and on others, unions, lists, a qualified name, fixed values), each with one
+	attribute named for its case, so the type each is written as can be read one by one. The last part
+	holds tags declared several ways (the same tag under PartOne, PartTwo and PartThree, each declaring it
+	differently), so the type a tag takes from its declarations can be read for each case.
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="urn:dialecte:closed-values" xmlns:ext="urn:dialecte:closed-values-ext" targetNamespace="urn:dialecte:closed-values" elementFormDefault="qualified">
+	<xs:import namespace="urn:dialecte:closed-values-ext" schemaLocation="closed-values-ext.xsd"/>
+	<xs:simpleType name="Tstring"><xs:restriction base="xs:string"><xs:enumeration value="red"/><xs:enumeration value="green"/></xs:restriction></xs:simpleType>
+	<xs:simpleType name="TnormalizedString"><xs:restriction base="xs:normalizedString"><xs:enumeration value="red"/><xs:enumeration value="green"/></xs:restriction></xs:simpleType>
+	<xs:simpleType name="Ttoken"><xs:restriction base="xs:token"><xs:enumeration value="red"/><xs:enumeration value="green"/></xs:restriction></xs:simpleType>
+	<xs:simpleType name="Tlanguage"><xs:restriction base="xs:language"><xs:enumeration value="en"/><xs:enumeration value="fr"/></xs:restriction></xs:simpleType>
+	<xs:simpleType name="TName"><xs:restriction base="xs:Name"><xs:enumeration value="red"/><xs:enumeration value="green"/></xs:restriction></xs:simpleType>
+	<xs:simpleType name="TNCName"><xs:restriction base="xs:NCName"><xs:enumeration value="red"/><xs:enumeration value="green"/></xs:restriction></xs:simpleType>
+	<xs:simpleType name="TNMTOKEN"><xs:restriction base="xs:NMTOKEN"><xs:enumeration value="red"/><xs:enumeration value="green"/></xs:restriction></xs:simpleType>
+	<xs:simpleType name="TID"><xs:restriction base="xs:ID"><xs:enumeration value="red"/><xs:enumeration value="green"/></xs:restriction></xs:simpleType>
+	<xs:simpleType name="TIDREF"><xs:restriction base="xs:IDREF"><xs:enumeration value="red"/><xs:enumeration value="green"/></xs:restriction></xs:simpleType>
+	<xs:simpleType name="TENTITY"><xs:restriction base="xs:ENTITY"><xs:enumeration value="red"/><xs:enumeration value="green"/></xs:restriction></xs:simpleType>
+	<xs:simpleType name="Tinteger"><xs:restriction base="xs:integer"><xs:enumeration value="1"/><xs:enumeration value="2"/></xs:restriction></xs:simpleType>
+	<xs:simpleType name="Tdecimal"><xs:restriction base="xs:decimal"><xs:enumeration value="1.5"/><xs:enumeration value="2.5"/></xs:restriction></xs:simpleType>
+	<xs:simpleType name="TanyURI"><xs:restriction base="xs:anyURI"><xs:enumeration value="urn:a"/><xs:enumeration value="urn:b"/></xs:restriction></xs:simpleType>
+	<xs:simpleType name="TQName"><xs:restriction base="xs:QName"><xs:enumeration value="Mode"/><xs:enumeration value="Colour"/></xs:restriction></xs:simpleType>
+	<xs:simpleType name="TdecimalFixed"><xs:restriction base="xs:decimal"><xs:enumeration value="1.0"/><xs:enumeration value="2.0"/></xs:restriction></xs:simpleType>
+	<xs:simpleType name="ModeA"><xs:restriction base="xs:string"><xs:enumeration value="red"/><xs:enumeration value="green"/></xs:restriction></xs:simpleType>
+	<xs:simpleType name="ModeB"><xs:restriction base="xs:string"><xs:enumeration value="green"/><xs:enumeration value="blue"/></xs:restriction></xs:simpleType>
+	<xs:simpleType name="ModeC"><xs:restriction base="xs:string"><xs:enumeration value="amber"/><xs:enumeration value="red"/></xs:restriction></xs:simpleType>
+	<xs:simpleType name="Digits"><xs:restriction base="xs:string"><xs:pattern value="[0-9]+"/></xs:restriction></xs:simpleType>
+	<xs:simpleType name="ModeUnion"><xs:union memberTypes="ModeA ModeB"/></xs:simpleType>
+	<xs:simpleType name="ModeOrDigits"><xs:union memberTypes="ModeA Digits"/></xs:simpleType>
+	<xs:simpleType name="ModeOrInt"><xs:union memberTypes="ModeA xs:int"/></xs:simpleType>
+	<xs:simpleType name="ModeInner"><xs:union memberTypes="ModeB ModeC"/></xs:simpleType>
+	<xs:simpleType name="ModeNested"><xs:union memberTypes="ModeA ModeInner"/></xs:simpleType>
+	<xs:simpleType name="ModeRestricted"><xs:restriction base="ModeUnion"><xs:enumeration value="red"/><xs:enumeration value="blue"/></xs:restriction></xs:simpleType>
+	<xs:simpleType name="ModeList"><xs:list itemType="ModeA"/></xs:simpleType>
+	<xs:simpleType name="ModeListRestricted"><xs:restriction base="ModeList"><xs:enumeration value="red green"/><xs:enumeration value="green"/></xs:restriction></xs:simpleType>
+	<xs:simpleType name="NmtokensEnum"><xs:restriction base="xs:NMTOKENS"><xs:enumeration value="red"/><xs:enumeration value="green blue"/></xs:restriction></xs:simpleType>
+	<xs:simpleType name="ModeOrList"><xs:union memberTypes="ModeA ModeList"/></xs:simpleType>
+	<xs:element name="Root">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="EnumString" minOccurs="0"><xs:complexType><xs:attribute name="aString" type="Tstring"/></xs:complexType></xs:element>
+				<xs:element name="EnumNormalizedString" minOccurs="0"><xs:complexType><xs:attribute name="aNormalizedString" type="TnormalizedString"/></xs:complexType></xs:element>
+				<xs:element name="EnumToken" minOccurs="0"><xs:complexType><xs:attribute name="aToken" type="Ttoken"/></xs:complexType></xs:element>
+				<xs:element name="EnumLanguage" minOccurs="0"><xs:complexType><xs:attribute name="aLanguage" type="Tlanguage"/></xs:complexType></xs:element>
+				<xs:element name="EnumName" minOccurs="0"><xs:complexType><xs:attribute name="aName" type="TName"/></xs:complexType></xs:element>
+				<xs:element name="EnumNCName" minOccurs="0"><xs:complexType><xs:attribute name="aNCName" type="TNCName"/></xs:complexType></xs:element>
+				<xs:element name="EnumNMTOKEN" minOccurs="0"><xs:complexType><xs:attribute name="aNMTOKEN" type="TNMTOKEN"/></xs:complexType></xs:element>
+				<xs:element name="EnumID" minOccurs="0"><xs:complexType><xs:attribute name="aID" type="TID"/></xs:complexType></xs:element>
+				<xs:element name="EnumIDREF" minOccurs="0"><xs:complexType><xs:attribute name="aIDREF" type="TIDREF"/></xs:complexType></xs:element>
+				<xs:element name="EnumENTITY" minOccurs="0"><xs:complexType><xs:attribute name="aENTITY" type="TENTITY"/></xs:complexType></xs:element>
+				<xs:element name="EnumInteger" minOccurs="0"><xs:complexType><xs:attribute name="aInteger" type="Tinteger"/></xs:complexType></xs:element>
+				<xs:element name="EnumDecimal" minOccurs="0"><xs:complexType><xs:attribute name="aDecimal" type="Tdecimal"/></xs:complexType></xs:element>
+				<xs:element name="EnumAnyURI" minOccurs="0"><xs:complexType><xs:attribute name="aAnyURI" type="TanyURI"/></xs:complexType></xs:element>
+				<xs:element name="EnumQName" minOccurs="0"><xs:complexType><xs:attribute name="aQName" type="TQName"/></xs:complexType></xs:element>
+				<xs:element name="Union" minOccurs="0"><xs:complexType><xs:attribute name="aUnion" type="ModeUnion"/></xs:complexType></xs:element>
+				<xs:element name="UnionPattern" minOccurs="0"><xs:complexType><xs:attribute name="aUnionPattern" type="ModeOrDigits"/></xs:complexType></xs:element>
+				<xs:element name="UnionInt" minOccurs="0"><xs:complexType><xs:attribute name="aUnionInt" type="ModeOrInt"/></xs:complexType></xs:element>
+				<xs:element name="UnionNested" minOccurs="0"><xs:complexType><xs:attribute name="aUnionNested" type="ModeNested"/></xs:complexType></xs:element>
+				<xs:element name="UnionBase" minOccurs="0"><xs:complexType><xs:attribute name="aUnionBase" type="ModeRestricted"/></xs:complexType></xs:element>
+				<xs:element name="List" minOccurs="0"><xs:complexType><xs:attribute name="aList" type="ModeList"/></xs:complexType></xs:element>
+				<xs:element name="ListEnum" minOccurs="0"><xs:complexType><xs:attribute name="aListEnum" type="ModeListRestricted"/></xs:complexType></xs:element>
+				<xs:element name="Nmtokens" minOccurs="0"><xs:complexType><xs:attribute name="aNmtokens" type="xs:NMTOKENS"/></xs:complexType></xs:element>
+				<xs:element name="NmtokensEnum" minOccurs="0"><xs:complexType><xs:attribute name="aNmtokensEnum" type="NmtokensEnum"/></xs:complexType></xs:element>
+				<xs:element name="UnionList" minOccurs="0"><xs:complexType><xs:attribute name="aUnionList" type="ModeOrList"/></xs:complexType></xs:element>
+				<xs:element name="FixedString" minOccurs="0"><xs:complexType><xs:attribute name="aFixedString" type="ModeA" fixed="green"/></xs:complexType></xs:element>
+				<xs:element name="FixedDecimal" minOccurs="0"><xs:complexType><xs:attribute name="aFixedDecimal" type="TdecimalFixed" fixed="2.0"/></xs:complexType></xs:element>
+				<xs:element name="FixedBoolean" minOccurs="0"><xs:complexType><xs:attribute name="aFixedBoolean" type="xs:boolean" fixed="true"/></xs:complexType></xs:element>
+				<xs:element name="FixedEmpty" minOccurs="0"><xs:complexType><xs:attribute name="aFixedEmpty" type="xs:string" fixed=""/></xs:complexType></xs:element>
+				<xs:element name="PartOne" minOccurs="0">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="Once" minOccurs="0"><xs:complexType><xs:attribute name="mode" type="ModeA"/><xs:anyAttribute namespace="##any" processContents="lax"/></xs:complexType></xs:element>
+							<xs:element name="AllClosed" minOccurs="0"><xs:complexType><xs:attribute name="mode" type="ModeA"/></xs:complexType></xs:element>
+							<xs:element name="OneUntyped" minOccurs="0"><xs:complexType><xs:attribute name="mode" type="ModeA"/></xs:complexType></xs:element>
+							<xs:element name="OneInteger" minOccurs="0"><xs:complexType><xs:attribute name="mode" type="ModeA"/></xs:complexType></xs:element>
+							<xs:element name="Absent" minOccurs="0"><xs:complexType><xs:attribute name="mode" type="ModeA"/></xs:complexType></xs:element>
+							<xs:element name="TagTyped" minOccurs="0"><xs:complexType><xs:attribute name="mode" type="ModeA"/></xs:complexType></xs:element>
+							<xs:element name="WildUntyped" minOccurs="0"><xs:complexType><xs:attribute name="mode" type="ModeA"/></xs:complexType></xs:element>
+							<xs:element name="WildTyped" minOccurs="0"><xs:complexType><xs:attribute name="mode" type="ModeA"/></xs:complexType></xs:element>
+							<xs:element name="WildFixed" minOccurs="0"><xs:complexType><xs:attribute name="mode" type="xs:string" fixed="F"/></xs:complexType></xs:element>
+							<xs:element name="WildLocal" minOccurs="0"><xs:complexType><xs:attribute name="mode" type="ModeA"/></xs:complexType></xs:element>
+							<xs:element name="WildOther" minOccurs="0"><xs:complexType><xs:attribute name="mode" type="ModeA"/></xs:complexType></xs:element>
+							<xs:element name="WildElsewhere" minOccurs="0"><xs:complexType><xs:attribute name="mode" type="ModeA"/></xs:complexType></xs:element>
+							<xs:element name="WildPrefixed" minOccurs="0"><xs:complexType><xs:attribute ref="ext:flag"/></xs:complexType></xs:element>
+							<xs:element name="WildOnDeclaring" minOccurs="0"><xs:complexType><xs:attribute name="mode" type="ModeA"/><xs:anyAttribute namespace="##any" processContents="lax"/></xs:complexType></xs:element>
+							<xs:element name="FixedEmptyMany" minOccurs="0"><xs:complexType><xs:attribute name="mode" type="xs:string" fixed=""/></xs:complexType></xs:element>
+							<xs:element name="FixedMixed" minOccurs="0"><xs:complexType><xs:attribute name="mode" type="xs:string" fixed=""/></xs:complexType></xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="PartTwo" minOccurs="0">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="AllClosed" minOccurs="0"><xs:complexType><xs:attribute name="mode" type="ModeUnion"/></xs:complexType></xs:element>
+							<xs:element name="OneUntyped" minOccurs="0"><xs:complexType><xs:attribute name="mode" type="xs:string"/></xs:complexType></xs:element>
+							<xs:element name="OneInteger" minOccurs="0"><xs:complexType><xs:attribute name="mode" type="Tinteger"/></xs:complexType></xs:element>
+							<xs:element name="Absent" minOccurs="0"><xs:complexType></xs:complexType></xs:element>
+							<xs:element name="TagTyped" minOccurs="0"><xs:complexType><xs:attribute name="mode" type="ModeA"/><xs:attribute name="extra" type="xs:string"/></xs:complexType></xs:element>
+							<xs:element name="WildUntyped" minOccurs="0"><xs:complexType><xs:attribute name="mode" type="ModeB"/></xs:complexType></xs:element>
+							<xs:element name="WildTyped" minOccurs="0"><xs:complexType><xs:anyAttribute namespace="##any" processContents="lax"/></xs:complexType></xs:element>
+							<xs:element name="WildFixed" minOccurs="0"><xs:complexType><xs:anyAttribute namespace="##any" processContents="lax"/></xs:complexType></xs:element>
+							<xs:element name="WildLocal" minOccurs="0"><xs:complexType><xs:anyAttribute namespace="##local" processContents="lax"/></xs:complexType></xs:element>
+							<xs:element name="WildOther" minOccurs="0"><xs:complexType><xs:anyAttribute namespace="##other" processContents="lax"/></xs:complexType></xs:element>
+							<xs:element name="WildElsewhere" minOccurs="0"><xs:complexType><xs:anyAttribute namespace="urn:dialecte:elsewhere" processContents="lax"/></xs:complexType></xs:element>
+							<xs:element name="WildPrefixed" minOccurs="0"><xs:complexType><xs:anyAttribute namespace="urn:dialecte:closed-values-ext" processContents="skip"/></xs:complexType></xs:element>
+							<xs:element name="WildOnDeclaring" minOccurs="0"><xs:complexType><xs:attribute name="mode" type="ModeB"/></xs:complexType></xs:element>
+							<xs:element name="FixedEmptyMany" minOccurs="0"><xs:complexType><xs:attribute name="mode" type="xs:string" fixed=""/><xs:attribute name="extra" type="xs:string"/></xs:complexType></xs:element>
+							<xs:element name="FixedMixed" minOccurs="0"><xs:complexType><xs:attribute name="mode" type="xs:string" fixed="v"/></xs:complexType></xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="PartThree" minOccurs="0">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="AllClosed" minOccurs="0"><xs:complexType><xs:attribute name="mode" type="xs:string" fixed="amber"/></xs:complexType></xs:element>
+							<xs:element name="Absent" minOccurs="0"><xs:complexType><xs:attribute name="mode" type="ModeB"/></xs:complexType></xs:element>
+							<xs:element name="WildUntyped" minOccurs="0"><xs:complexType><xs:anyAttribute namespace="##any" processContents="lax"/></xs:complexType></xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+</xs:schema>

@@ -1,39 +1,29 @@
 /**
  * Proof that the constants and types are a function of the definition: for each dialecte next to this
  * repo, derive `constants.generated.ts` and `types.generated.ts` from its committed definition, format
- * them with that package's oxfmt config, and compare them with the committed files.
+ * them with that package's oxfmt config, and compare them with the committed files; then probe the committed types
+ * against the value sets and attributes the definition states (`probeDialecte`).
  *
  *   node scripts/derive-check/derive-check.ts [dialecte ...]
  *
  * Local only: it reads the sibling repositories (core, scl, nsd, plc), beside create or in $DIALECTE_ROOT.
- * Exit 1 on any difference.
+ * Exit 1 on any difference or failing probe.
  */
 import { spawnSync } from 'node:child_process'
 import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { dirname, join, resolve } from 'node:path'
-import { fileURLToPath, pathToFileURL } from 'node:url'
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 
 import { deriveRoot } from '../../src/derive/derive-root.ts'
 import { emitConstantsSource } from '../../src/derive/emit-constants.ts'
 import { emitTypesSource } from '../../src/derive/emit-types.ts'
 import { checkDerivation, describeDisagreements } from '../derive-oracle/derive-oracle.ts'
+import { CREATE_ROOT, DIALECTE_ROOT, DIALECTES } from './derive-check.constants.ts'
+import { probeDialecte } from './probe-dialecte.ts'
 
 import type { DefinitionData } from '../../src/derive/derive.types.ts'
-import type { DialecteLocation, ProofRoot } from './derive-check.types.ts'
-
-const CREATE_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
-// the folder holding the sibling repositories; DIALECTE_ROOT overrides it (a worktree of create lives elsewhere)
-const DIALECTE_ROOT = resolve(process.env.DIALECTE_ROOT ?? resolve(CREATE_ROOT, '..'))
-
-/** Each dialecte: its package root and the folder of its generated definition. */
-const DIALECTES: Readonly<Record<string, DialecteLocation>> = {
-	'core-test': { packageRoot: 'core', folder: 'src/test/generated' },
-	scl: { packageRoot: 'scl', folder: 'src/v2019C1/definition' },
-	nsd: { packageRoot: 'nsd', folder: 'src/v2017A/definition' },
-	'plc-v1': { packageRoot: 'plc', folder: 'src/v1/definition' },
-	'plc-tc6': { packageRoot: 'plc', folder: 'src/tc6-v201/definition' },
-}
+import type { ProofRoot } from './derive-check.types.ts'
 
 async function main(): Promise<void> {
 	const requested = process.argv.slice(2)
@@ -87,6 +77,10 @@ async function main(): Promise<void> {
 				`${name} ${file}: ${same ? 'identical' : firstDifference({ committed, derived: text })}\n`,
 			)
 		}
+		const failing = probeDialecte({ folder })
+		if (failing.length > 0) differing++
+		process.stdout.write(`${name} probes: ${failing.length} failing\n`)
+		for (const { line, probe } of failing) process.stdout.write(`    line ${line}: ${probe}\n`)
 	}
 	process.exit(differing === 0 ? 0 : 1)
 }

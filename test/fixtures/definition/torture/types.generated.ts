@@ -243,7 +243,7 @@ export type AttributesAnything_tChoices = {
 
 export type AttributesAnything_tCircle = {
 	'xsi:type': 'tCircle'
-	color?: 'red' | 'green' | 'blue' | (string & {})
+	color?: 'red' | 'green' | 'blue'
 	radius: string
 	label?: undefined
 	'x:diameter'?: undefined
@@ -956,7 +956,7 @@ export type AttributesAnything_tRound = {
 
 export type AttributesAnything_tShape = {
 	'xsi:type': 'tShape'
-	color?: 'red' | 'green' | 'blue' | (string & {})
+	color?: 'red' | 'green' | 'blue'
 	label?: undefined
 	'x:diameter'?: undefined
 	corners?: undefined
@@ -1002,7 +1002,7 @@ export type AttributesAnything_tShapes = {
 
 export type AttributesAnything_tSquare = {
 	'xsi:type': 'tSquare'
-	color?: 'red' | 'green' | 'blue' | (string & {})
+	color?: 'red' | 'green' | 'blue'
 	side: string
 	label?: undefined
 	'x:diameter'?: undefined
@@ -1160,7 +1160,7 @@ export type AttributesBox = {}
 export type AttributesChoices = {}
 
 export type AttributesCircle = {
-	color?: 'red' | 'green' | 'blue' | (string & {})
+	color?: 'red' | 'green' | 'blue'
 	radius: string
 }
 
@@ -1172,10 +1172,10 @@ export type AttributesCode = {
 	handle?: string
 	label?: string
 	mixed?: string
-	mode?: 'red' | 'green' | 'blue' | (string & {})
+	mode?: 'red' | 'green' | 'blue'
 	pick?: 'AB1' | '42' | (string & {})
 	since?: string
-	warm?: 'red' | (string & {})
+	warm?: 'red'
 }
 
 export type AttributesCrate = {}
@@ -1509,7 +1509,7 @@ export type AttributesLegacy = {}
 export type AttributesLevel = {}
 
 export type AttributesLid = {
-	color?: 'red' | 'green' | 'blue' | (string & {})
+	color?: 'red' | 'green' | 'blue'
 	size?: string
 }
 
@@ -1961,7 +1961,7 @@ export type AttributesRight = {
 }
 
 export type AttributesRoundedSquare = {
-	color?: 'red' | 'green' | 'blue' | (string & {})
+	color?: 'red' | 'green' | 'blue'
 	side: string
 }
 
@@ -1970,7 +1970,7 @@ export type AttributesShapes = {}
 export type AttributesShelf = {}
 
 export type AttributesSquare = {
-	color?: 'red' | 'green' | 'blue' | (string & {})
+	color?: 'red' | 'green' | 'blue'
 	side: string
 }
 

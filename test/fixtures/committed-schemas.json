@@ -1,5 +1,6 @@
 {
 	"core-test": { "entry": "test.xsd" },
 	"homonym": { "entry": "homonym.xsd" },
+	"closed-values": { "entry": "closed-values.xsd" },
 	"torture": { "entry": "torture.xsd", "root": "Torture", "instances": 6 }
 }

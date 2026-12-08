@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	A second namespace for `closed-values.xsd`: one global attribute, so a tag can carry an attribute of
+	another namespace (written `ext:flag`).
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns="urn:dialecte:closed-values-ext" targetNamespace="urn:dialecte:closed-values-ext">
+	<xs:simpleType name="Flag"><xs:restriction base="xs:token"><xs:enumeration value="on"/><xs:enumeration value="off"/></xs:restriction></xs:simpleType>
+	<xs:attribute name="flag" type="Flag"/>
+</xs:schema>

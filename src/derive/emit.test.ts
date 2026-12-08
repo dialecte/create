@@ -122,10 +122,10 @@ describe('emitTypesSource', () => {
 	const source = emitTypesSource({ definition, types, root: 'Root' })
 
 	const expectedBlocks: Record<string, string> = {
-		'a tag declared several ways -> its own member with the values any declaration accepts, one per type any may name':
-			"export type AttributesP =\n\t| AttributesP_Own\n\t| AttributesP_tP_IP\n\t| AttributesP_tP_MAC\n\nexport type AttributesP_Own = {\n\t'xsi:type'?: never\n\ttype?: 'IP' | 'MAC' | 'Plug' | (string & {})\n\tmac?: undefined\n}\n",
-		'an enumeration under a parent -> the union of its values; one member per type it may name':
-			"export type AttributesPInAddress =\n\t| AttributesPInAddress_Own\n\t| AttributesPInAddress_tP_IP\n\t| AttributesPInAddress_tP_MAC\n\nexport type AttributesPInAddress_Own = {\n\t'xsi:type'?: never\n\ttype: 'IP' | 'MAC' | (string & {})\n\tmac?: undefined\n}\n",
+		'a tag declared several ways, every declaration closed -> its own member with the union of their values, closed; one per type any may name':
+			"export type AttributesP =\n\t| AttributesP_Own\n\t| AttributesP_tP_IP\n\t| AttributesP_tP_MAC\n\nexport type AttributesP_Own = {\n\t'xsi:type'?: never\n\ttype?: 'IP' | 'MAC' | 'Plug'\n\tmac?: undefined\n}\n",
+		'an enumeration under a parent -> the union of its values, closed; one member per type it may name':
+			"export type AttributesPInAddress =\n\t| AttributesPInAddress_Own\n\t| AttributesPInAddress_tP_IP\n\t| AttributesPInAddress_tP_MAC\n\nexport type AttributesPInAddress_Own = {\n\t'xsi:type'?: never\n\ttype: 'IP' | 'MAC'\n\tmac?: undefined\n}\n",
 		'a type an element may name -> its member: xsi:type naming it, its attributes, the others absent':
 			"export type AttributesP_tP_MAC = {\n\t'xsi:type': 'tP_MAC'\n\ttype: 'MAC'\n\tmac: string\n}",
 		'a fixed value under a parent -> its literal':
@@ -182,8 +182,7 @@ describe('emitTypesSource - values typed by their datatype', () => {
 	const source = emitTypesSource({ definition: typed, types: {}, root: 'Root' })
 
 	const expectedLines: Record<string, string> = {
-		'an enumeration in the datatype -> the union of its values, open to others':
-			"\tcolor?: 'red' | 'blue' | (string & {})",
+		'an enumeration in the datatype -> the union of its values, closed': "\tcolor?: 'red' | 'blue'",
 		'a union whose members enumerate values -> those values, open to others':
 			"\teither?: 'none' | (string & {})",
 		'an enumeration of qualified names -> a string, the values are not what is written':

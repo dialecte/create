@@ -11,6 +11,8 @@ export type ElementData = {
 	readonly parents: readonly string[]
 	readonly attributes: {
 		readonly sequence: readonly string[]
+		/** An attribute wildcard: it admits attributes it does not declare. */
+		readonly any?: AttributeWildcardData
 		readonly details: Readonly<Record<string, AttributeData>>
 	}
 	readonly children: {
@@ -50,6 +52,26 @@ export type AttributeData = {
 	readonly required?: true
 	readonly fixed?: string
 	readonly type?: DataTypeData
+	/**
+	 * Derived, never written in a definition: on a tag declared several ways, the values its declarations accept
+	 * for an attribute its tag level types no value of, or one a wildcard opens.
+	 */
+	readonly declaredValues?: DeclaredValues
+}
+
+/**
+ * The values an attribute takes: closed, a document may write no other; open, they are hints only.
+ */
+export type DeclaredValues = { readonly values: readonly string[]; readonly closed: boolean }
+
+/**
+ * An attribute wildcard: the namespace URIs it admits (`''` for no namespace), or, without that list, every URI but
+ * those of `notNamespace`; how it processes what it admits.
+ */
+export type AttributeWildcardData = {
+	readonly namespace?: readonly string[]
+	readonly notNamespace?: readonly string[]
+	readonly processContents?: string
 }
 
 /** What a simple value is: a built-in, a list of one, a union of several, with the facets restrictions add. */
