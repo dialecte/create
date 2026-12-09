@@ -7,15 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-08
+
 ### Added
 
 - **A scaffolded package holds an `AGENTS.md`** (the rules a coding agent follows, with the session check) and
   ignores `AGENTS.local.md`.
+- The derivation check (`npm run proof`'s dialecte tier) also compiles type probes against each dialecte's committed files, closed value sets included, and reports `<dialecte> probes: <n> failing`.
 
 ### Changed
 
 - **Breaking (scaffolded package):** the default engine range is `^0.10.0` (was `^0.8.0`); `--core-version` still sets another.
 - **Breaking (scaffolded package):** its type bench measures each change against the base it goes onto and stores nothing: its first `npm install` no longer writes a type-bench baseline, `type-bench` / `type-bench:check` run `dialecte bench` directly, and its CI type-perf job hands the change's base to the bench. A change more than 5% over its base explains the cost with a `- Type cost: <why>` line in its changelog. A package scaffolded before keeps working once it pins cli 0.10.0 and deletes its `benchmarks/types/<version>/baseline.json`.
+- **Breaking (generated types):** an attribute's generated type is closed - exactly its values, a value outside fails to compile - when the schema closes the value set: an enumeration on a text type, a union of such, a fixed value (now checked before an enumeration), a tag declared several ways whose every declaration closes it. It stays open, its values as hints, otherwise: an enumeration on a non-text type, a list, a union with an open member, a declaration whose attribute wildcard admits it. A closed type is the schema's canonical spelling: a value a valid document writes differently (padding a token-like type trims, `1` for a fixed `true`) is read as written. Reading is unchanged: validation reports a value outside the set. Regenerate the dialecte; a value outside its set no longer compiles.
 - **A scaffolded package runs on `@dialecte/cli` 0.13.0** (pinned exactly, was 0.3.1).
 - The repository's own tooling runs on `@dialecte/cli` 0.13.0 (nothing changes for a user of the generator).
 - **A scaffolded package's `lint:check` runs `oxlint --deny-warnings`:** a lint warning fails its check and its CI lint job. The repository's own `lint:check` does the same.
