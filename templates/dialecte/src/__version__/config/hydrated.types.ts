@@ -15,6 +15,13 @@ export namespace __DialecteName__ {
 		GenericCustomModules extends Core.ExtensionModules = Record<never, never>,
 	> = Core.ExtendedDocument<Config, __DialecteName__Modules & GenericCustomModules>
 
+	export type ExtendedQuery<
+		GenericCustomModules extends Core.ExtensionModules = Record<never, never>,
+	> = Core.ExtendedQuery<Config, __DialecteName__Modules & GenericCustomModules>
+	export type ExtendedTransaction<
+		GenericCustomModules extends Core.ExtensionModules = Record<never, never>,
+	> = Core.ExtendedTransaction<Config, __DialecteName__Modules & GenericCustomModules>
+
 	export type Context = Core.Context<Config>
 
 	export type Query = Core.Query<Config> & Core.QueryExtensions<__DialecteName__Extensions>

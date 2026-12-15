@@ -57,11 +57,9 @@
 		"//====== HOOKS ======//": "",
 		"prepare": "husky && node scripts/prepare.mjs"
 	},
-	"dependencies": {
-		"@dialecte/core": "__coreVersion__"
-	},
 	"devDependencies": {
 		"@dialecte/cli": "0.13.0",
+		"@dialecte/core": "__coreVersion__",
 		"@tsconfig/node24": "^24.0.4",
 		"@types/node": "^24.12.4",
 		"@vitest/browser-playwright": "^4.1.10",
@@ -76,6 +74,9 @@
 		"vite-plugin-dts": "^5.0.2",
 		"vitepress": "^2.0.0-alpha.17",
 		"vitest": "^4.1.10"
+	},
+	"peerDependencies": {
+		"@dialecte/core": "__coreVersion__"
 	},
 	"dialecte": {
 		"profile": "contributor",
