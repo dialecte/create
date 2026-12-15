@@ -593,7 +593,7 @@ async function assertInstalledScaffoldTypeChecks() {
 		if (core !== undefined && core !== '') {
 			const manifestPath = join(targetDir, 'package.json')
 			const manifest = JSON.parse(await readFile(manifestPath, 'utf8'))
-			manifest.dependencies['@dialecte/core'] = `file:${coreTarball(resolve(core), parent)}`
+			manifest.devDependencies['@dialecte/core'] = `file:${coreTarball(resolve(core), parent)}`
 			await writeFile(manifestPath, JSON.stringify(manifest, null, '\t'))
 		}
 
@@ -671,7 +671,7 @@ async function assertScaffolds() {
 		expectations: [
 			{
 				file: 'package.json',
-				includes: '"@dialecte/core": "^0.10.',
+				includes: '"@dialecte/core": "^0.23.',
 				reason: 'the engine range must target the current release line',
 			},
 			{
