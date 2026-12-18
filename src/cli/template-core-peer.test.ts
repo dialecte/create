@@ -32,7 +32,7 @@ describe('the generated package and core', () => {
 		)
 	})
 
-	it('the default core version -> ^0.23.0', () => {
-		assert.equal(DEFAULT_CORE_VERSION, '^0.23.0')
+	it('the default core version -> ^0.24.0', () => {
+		assert.equal(DEFAULT_CORE_VERSION, '^0.24.0')
 	})
 })

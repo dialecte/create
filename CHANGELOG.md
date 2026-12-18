@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-18
+
+### Changed
+
+- **Breaking**: the generated package declares `@dialecte/core` as a peer dependency at `^0.24.0` by default (it was `^0.23.0`). Migration: pass `--core-version` to scaffold another range; a package scaffolded earlier changes its own `package.json`. The templates are unchanged.
+
 ## [0.4.0] - 2026-12-15
 
 ### Added
