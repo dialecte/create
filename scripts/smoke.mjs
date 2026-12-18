@@ -671,7 +671,7 @@ async function assertScaffolds() {
 		expectations: [
 			{
 				file: 'package.json',
-				includes: '"@dialecte/core": "^0.23.',
+				includes: '"@dialecte/core": "^0.24.',
 				reason: 'the engine range must target the current release line',
 			},
 			{
